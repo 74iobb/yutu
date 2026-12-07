@@ -1,0 +1,15 @@
+node_modules/
+.next/
+out/
+build/
+dist/
+.env
+.env.local
+.env.*.local
+*.log
+.DS_Store
+tsconfig.tsbuildinfo
+next-env.d.ts
+
+# 子项目独立锁文件需要进仓库（父级 .gitignore 忽略了同名的 pnpm-lock.yaml）
+!pnpm-lock.yaml
