@@ -1,0 +1,1 @@
+import{j as s,aa as i,ab as r,ac as e,ad as n}from"./index-BHVp1Esd.js";const o={city:n,ridge:e,sunrise:r,plan:i};function l({variant:a}){return s.jsx("figure",{className:`y-flow-figure is-${a}`,"aria-hidden":"true",children:s.jsx("img",{src:o[a],alt:"",loading:"lazy"})})}export{l as F};

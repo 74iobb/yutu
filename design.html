@@ -1,0 +1,906 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="robots" content="noindex, nofollow" />
+<title>域途 · 产品设计说明书</title>
+<link rel="stylesheet" href="https://74iobb.github.io/yutu/fonts/400.css" />
+<style>
+:root {
+  --paper: #f6f4ef; --surface: #fffefb; --surface2: #f1eee7;
+  --ink: #23221f; --ink2: #5c5850; --muted: #8d887e;
+  --line: #e0dbd1; --line2: #cfc8bb; --accent: #1f6fb2;
+  --warm: #a9762f; --calm: #4f7a58; --red: #9c4a3c;
+  --serif: 'Songti SC','Noto Serif CJK SC','Source Han Serif SC','STSong','SimSun',serif;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0; background: var(--paper); color: var(--ink);
+  font-family: 'Noto Sans SC','PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',system-ui,sans-serif;
+  font-size: 15px; line-height: 1.85;
+}
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+.topbar {
+  position: sticky; top: 0; z-index: 10; display: flex; flex-wrap: wrap; gap: 14px;
+  align-items: center; justify-content: space-between; padding: 12px 22px;
+  background: rgba(246,244,239,.92); border-bottom: 1px solid var(--line);
+  backdrop-filter: blur(10px);
+}
+.topbar .brand { font-family: var(--serif); font-weight: 700; letter-spacing: .06em; }
+.topbar nav { display: flex; flex-wrap: wrap; gap: 14px; font-size: 13px; }
+.layout { display: grid; grid-template-columns: 260px minmax(0, 980px); gap: 34px;
+  max-width: 1320px; margin: 0 auto; padding: 28px 22px 80px; }
+.toc { position: sticky; top: 74px; align-self: start; max-height: calc(100vh - 96px);
+  overflow: auto; padding: 16px; background: var(--surface); border: 1px solid var(--line);
+  border-radius: 12px; font-size: 12.5px; line-height: 1.65; }
+.toc h2 { font-size: 12px; letter-spacing: .14em; color: var(--muted); margin: 0 0 10px; }
+.toc a { display: block; padding: 3px 0; color: var(--ink2); }
+.toc a.lv3 { padding-left: 14px; color: var(--muted); }
+main { min-width: 0; }
+h1, h2, h3, h4 { font-family: var(--serif), 'Noto Sans SC', sans-serif; line-height: 1.35; color: var(--ink); }
+h1 { font-size: clamp(28px, 4vw, 40px); margin: .2em 0 .5em; letter-spacing: .04em; }
+h2 { font-size: clamp(22px, 2.4vw, 28px); margin: 2.2em 0 .7em; padding-bottom: .3em;
+  border-bottom: 1px solid var(--line); }
+h3 { font-size: 19px; margin: 1.8em 0 .5em; }
+h4 { font-size: 16px; margin: 1.4em 0 .4em; }
+p { margin: .7em 0; }
+blockquote { margin: 1em 0; padding: 12px 16px; background: var(--surface2);
+  border-left: 3px solid var(--warm); border-radius: 8px; color: var(--ink2); }
+hr { border: 0; border-top: 1px solid var(--line); margin: 2em 0; }
+ul { padding-left: 1.4em; }
+li { margin: .3em 0; }
+li.task { list-style: none; margin-left: -1.2em; }
+code { background: var(--surface2); border: 1px solid var(--line);
+  border-radius: 4px; padding: .08em .35em; font-size: .9em;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+pre { background: #1f2a26; color: #eef4ee; padding: 14px 16px; border-radius: 10px;
+  overflow: auto; line-height: 1.65; }
+pre code { background: transparent; border: 0; padding: 0; color: inherit; }
+.table-wrap { overflow-x: auto; margin: 1em 0; }
+table { width: 100%; border-collapse: collapse; font-size: 13.5px; background: var(--surface); }
+th, td { border: 1px solid var(--line); padding: 8px 10px; text-align: left; vertical-align: top; }
+th { background: var(--surface2); font-weight: 650; }
+tbody tr:nth-child(even) { background: rgba(241,238,231,.5); }
+.footer { max-width: 980px; margin: 0 auto; padding: 0 22px 50px; color: var(--muted);
+  font-size: 12px; text-align: center; }
+@media (max-width: 900px) {
+  .layout { grid-template-columns: 1fr; padding-top: 18px; }
+  .toc { position: static; max-height: none; }
+  .toc a { display: inline-block; margin-right: 12px; }
+  .toc a.lv3 { display: none; }
+}
+@media print {
+  .topbar, .toc { display: none; }
+  .layout { display: block; max-width: none; padding: 0; }
+  body { background: #fff; font-size: 11.5pt; }
+  h2 { break-after: avoid; }
+  table, pre, blockquote { break-inside: avoid; }
+  a { color: inherit; }
+}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <span class="brand">域途 · 产品设计说明书</span>
+  <nav>
+    <a href="https://74iobb.github.io/yutu/">打开域途</a>
+    <a href="https://74iobb.github.io/yutu/manual.html">使用说明书</a>
+    <a href="https://github.com/74iobb/yutu">代码仓库</a>
+  </nav>
+</header>
+<div class="layout">
+  <aside class="toc">
+    <h2>目录</h2>
+    <a class="lv2" href="#0-阅读指引">0. 阅读指引</a>
+<a class="lv2" href="#1-设计命题与原则">1. 设计命题与原则</a>
+<a class="lv3" href="#1-1-设计命题">1.1 设计命题</a>
+<a class="lv3" href="#1-2-五个体验目标">1.2 五个体验目标</a>
+<a class="lv3" href="#1-3-七条设计原则">1.3 七条设计原则</a>
+<a class="lv3" href="#1-4-设计边界-明确不做">1.4 设计边界（明确不做）</a>
+<a class="lv2" href="#2-用户-场景与任务">2. 用户、场景与任务</a>
+<a class="lv3" href="#2-1-四类阶段用户">2.1 四类阶段用户</a>
+<a class="lv3" href="#2-2-三个高密度场景">2.2 三个高密度场景</a>
+<a class="lv3" href="#2-3-jobs-to-be-done">2.3 Jobs to be Done</a>
+<a class="lv3" href="#2-4-情绪曲线与设计回应">2.4 情绪曲线与设计回应</a>
+<a class="lv2" href="#3-信息架构与导航">3. 信息架构与导航</a>
+<a class="lv3" href="#3-1-路由与页面">3.1 路由与页面</a>
+<a class="lv3" href="#3-2-三层导航">3.2 三层导航</a>
+<a class="lv3" href="#3-3-全局外壳-shell">3.3 全局外壳 Shell</a>
+<a class="lv3" href="#3-4-开篇-overture">3.4 开篇 Overture</a>
+<a class="lv3" href="#3-5-全局覆盖层清单">3.5 全局覆盖层清单</a>
+<a class="lv2" href="#4-核心流程">4. 核心流程</a>
+<a class="lv3" href="#4-1-首次-15-分钟">4.1 首次 15 分钟</a>
+<a class="lv3" href="#4-2-一轮完整闭环-1-4-周">4.2 一轮完整闭环（1–4 周）</a>
+<a class="lv3" href="#4-3-任务状态机">4.3 任务状态机</a>
+<a class="lv3" href="#4-4-沙盘支线-10-分钟">4.4 沙盘支线（10 分钟）</a>
+<a class="lv3" href="#4-5-降级与失败路径">4.5 降级与失败路径</a>
+<a class="lv2" href="#5-逐页设计规格">5. 逐页设计规格</a>
+<a class="lv3" href="#5-1-step-01-填写信息">5.1 STEP 01 · 填写信息</a>
+<a class="lv3" href="#5-2-step-02-了解你所处的环境">5.2 STEP 02 · 了解你所处的环境</a>
+<a class="lv3" href="#5-3-step-03-方向与推演">5.3 STEP 03 · 方向与推演</a>
+<a class="lv3" href="#5-4-step-04-成长闭环">5.4 STEP 04 · 成长闭环</a>
+<a class="lv3" href="#5-5-沙盘-sandbox">5.5 沙盘 #/sandbox</a>
+<a class="lv3" href="#5-6-讲解片-video">5.6 讲解片 #/video</a>
+<a class="lv3" href="#5-7-使用说明书">5.7 使用说明书</a>
+<a class="lv3" href="#5-8-全局覆盖层与反馈">5.8 全局覆盖层与反馈</a>
+<a class="lv2" href="#6-设计系统">6. 设计系统</a>
+<a class="lv3" href="#6-1-视觉母题-水下-退潮-彩玻璃">6.1 视觉母题：水下 → 退潮 → 彩玻璃</a>
+<a class="lv3" href="#6-2-颜色令牌-当前生效的暗色主题">6.2 颜色令牌（当前生效的暗色主题）</a>
+<a class="lv3" href="#6-3-每步光色">6.3 每步光色</a>
+<a class="lv3" href="#6-4-字体与排版">6.4 字体与排版</a>
+<a class="lv3" href="#6-5-间距-圆角-阴影">6.5 间距、圆角、阴影</a>
+<a class="lv3" href="#6-6-组件清单">6.6 组件清单</a>
+<a class="lv3" href="#6-7-图标与插画">6.7 图标与插画</a>
+<a class="lv3" href="#6-8-层级与玻璃规则">6.8 层级与玻璃规则</a>
+<a class="lv2" href="#7-动效与反馈">7. 动效与反馈</a>
+<a class="lv3" href="#7-1-原则">7.1 原则</a>
+<a class="lv3" href="#7-2-令牌">7.2 令牌</a>
+<a class="lv3" href="#7-3-关键动效">7.3 关键动效</a>
+<a class="lv3" href="#7-4-降级">7.4 降级</a>
+<a class="lv2" href="#8-数据可视化">8. 数据可视化</a>
+<a class="lv3" href="#8-1-voronoi-的用法与禁用">8.1 Voronoi 的用法与禁用</a>
+<a class="lv3" href="#8-2-图表类型与选择">8.2 图表类型与选择</a>
+<a class="lv3" href="#8-3-来源与证据链">8.3 来源与证据链</a>
+<a class="lv3" href="#8-4-空态与样本不足">8.4 空态与样本不足</a>
+<a class="lv2" href="#9-内容与文案">9. 内容与文案</a>
+<a class="lv3" href="#9-1-语气">9.1 语气</a>
+<a class="lv3" href="#9-2-禁止措辞与替换">9.2 禁止措辞与替换</a>
+<a class="lv3" href="#9-3-微文案模板">9.3 微文案模板</a>
+<a class="lv3" href="#9-4-数字与单位">9.4 数字与单位</a>
+<a class="lv2" href="#10-可访问性与响应式">10. 可访问性与响应式</a>
+<a class="lv3" href="#10-1-可访问性">10.1 可访问性</a>
+<a class="lv3" href="#10-2-响应式策略">10.2 响应式策略</a>
+<a class="lv2" href="#11-设计到实现映射">11. 设计到实现映射</a>
+<a class="lv3" href="#11-1-页面与文件">11.1 页面与文件</a>
+<a class="lv3" href="#11-2-令牌落点">11.2 令牌落点</a>
+<a class="lv3" href="#11-3-设计-开发门禁">11.3 设计-开发门禁</a>
+<a class="lv2" href="#12-设计验收清单">12. 设计验收清单</a>
+<a class="lv3" href="#12-1-全局">12.1 全局</a>
+<a class="lv3" href="#12-2-逐页">12.2 逐页</a>
+<a class="lv3" href="#12-3-内容与数据">12.3 内容与数据</a>
+<a class="lv3" href="#12-4-可访问性">12.4 可访问性</a>
+<a class="lv2" href="#13-关键设计决策-adr">13. 关键设计决策（ADR）</a>
+<a class="lv2" href="#14-版本与变更记录">14. 版本与变更记录</a>
+<a class="lv2" href="#附录-a-术语表">附录 A　术语表</a>
+<a class="lv2" href="#附录-b-文档与资产索引">附录 B　文档与资产索引</a>
+  </aside>
+  <main><h1>域途 · 产品设计说明书</h1>
+<blockquote><strong>产品</strong>：域途 · 多维沃罗诺伊体验式生涯陪伴系统<br /><strong>文档版本</strong>：V1.0（2026-12-07 初版）<br /><strong>文档性质</strong>：产品体验与界面设计规格——设计命题、信息架构、逐页规格、设计系统、动效、数据可视化、文案与验收口径<br /><strong>读者</strong>：产品、设计、前端、内容与评审<br /><strong>事实来源</strong>：以当前代码、<code>.project.md</code>、<code>docs/PHILOSOPHY.md</code> 为准；与旧版设计稿冲突时，以可运行实现为准<br /><strong>关联文档</strong>：《域途-产品说明计划书》V12.4、《域途-使用说明书》V1.1、<code>docs/DESIGN-SYSTEM.md</code>、<code>docs/LAYOUT-ATLAS.md</code>、<code>docs/LAYOUT.md</code>、<code>docs/MOTION.md</code>、<code>docs/MODEL-SET.md</code>、<code>docs/DATA-SOURCES.md</code><br /><strong>一句话</strong>：<strong>界面不是答案生成器，而是证据陈列台。</strong> 设计只做三件事——把处境照亮，把经验与代价摆上桌，把选择权交还用户。</blockquote>
+<hr />
+<h2 id="0-阅读指引">0. 阅读指引</h2>
+<div class="table-wrap"><table><thead><tr>
+<th>你想知道</th>
+<th>看这里</th>
+</tr></thead><tbody>
+<tr><td>这套设计到底在解决什么</td><td>第 1 章「设计命题与原则」</td></tr>
+<tr><td>谁在用、在什么情境下用</td><td>第 2 章「用户、场景与任务」</td></tr>
+<tr><td>页面怎么组织、导航有几层</td><td>第 3 章「信息架构与导航」</td></tr>
+<tr><td>用户完整走一遍是什么样</td><td>第 4 章「核心流程」</td></tr>
+<tr><td>每一页长什么样、有什么状态</td><td>第 5 章「逐页设计规格」</td></tr>
+<tr><td>颜色、字体、组件、栅格怎么定</td><td>第 6 章「设计系统」</td></tr>
+<tr><td>动效与降级怎么做</td><td>第 7 章「动效与反馈」</td></tr>
+<tr><td>图表怎么画、数据怎么标来源</td><td>第 8 章「数据可视化」</td></tr>
+<tr><td>文案什么能说、什么不能说</td><td>第 9 章「内容与文案」</td></tr>
+<tr><td>无障碍与移动端怎么验收</td><td>第 10 章「可访问性与响应式」</td></tr>
+<tr><td>设计怎么落到代码</td><td>第 11 章「设计到实现映射」</td></tr>
+<tr><td>交付前逐项怎么检查</td><td>第 12 章「设计验收清单」</td></tr>
+<tr><td>为什么这样设计</td><td>第 13 章「关键设计决策（ADR）」</td></tr>
+</tbody></table></div>
+<p><strong>文档边界</strong>：本文件讲“怎么设计、为什么这样设计、如何验收”；不重复讲七维公式、相似度推导与数据表字段。模型口径见《产品说明计划书》第 5 章与 <code>docs/MODEL-SET.md</code>，数据表与工作流见 <code>.project.md</code>。</p>
+<hr />
+<h2 id="1-设计命题与原则">1. 设计命题与原则</h2>
+<h3 id="1-1-设计命题">1.1 设计命题</h3>
+<blockquote>当一个人站在择校、转行、跨城迁徙的路口时，他缺的往往不是“更多答案”，而是<strong>看清自己站在哪里、每条路具体要付什么</strong>。域途的界面因此不做“人生规划器”，只做“真实环境的显影仪与决策沙盘”。</blockquote>
+<p>由此得到三条界面任务：</p>
+<p>1. <strong>定位</strong>：让用户在三分钟内看见自己的七维处境、阶段与约束，而不是先被贴一个标签。<br />2. <strong>对照</strong>：把相近处境者的真实原文、方向的前置条件、资源消耗与风险并排摆出，不排序、不代替判断。<br />3. <strong>试验与回看</strong>：把“一条路”拆成一条可完成、可放弃、可复盘的体验任务；做完后只对比“起点 → 现在”，不承诺结果。</p>
+<h3 id="1-2-五个体验目标">1.2 五个体验目标</h3>
+<div class="table-wrap"><table><thead><tr>
+<th>体验目标</th>
+<th>设计手段</th>
+<th>可观察的验收信号</th>
+</tr></thead><tbody>
+<tr><td><strong>三秒读懂</strong></td><td>页面级 <code>STEP 0N · 名称</code> + 一句话结论 + 唯一主按钮</td><td>首屏同时可见“当前第几步 / 这一步的结论 / 下一步动作”</td></tr>
+<tr><td><strong>每个数字可核对</strong></td><td><code>DataSourceBadge</code> + 数据来源面板 + 逐图表口径</td><td>任意数字两次点击内可追溯来源或缺口</td></tr>
+<tr><td><strong>不被推着走</strong></td><td>无推荐词、无“最佳”排序、无红点催办、无倒计时</td><td>文案审计中“推荐 / 建议 / 最适合”出现 0 次</td></tr>
+<tr><td><strong>随时能停下</strong></td><td>暂停 / 搁置 / 放弃 / 导出 / 清空本机</td><td>每条流程都有明确退出，不因退出丢数据</td></tr>
+<tr><td><strong>认知负担可控</strong></td><td>渐进披露、证据折叠、粘性侧栏、一屏一个主动作</td><td>首屏不超过 3 个可点击决策点</td></tr>
+</tbody></table></div>
+<h3 id="1-3-七条设计原则">1.3 七条设计原则</h3>
+<p>1. <strong>不教人怎么活</strong>：界面不出现“推荐 / 建议 / 应该选 / 优先选 / 最适合”；模型只输出条件、代价与差异。<br />2. <strong>证据先于结论</strong>：先摆原文、条件与来源，再谈归属；没有依据就写“没有检索到”，不拿通用内容冒充个体结论。<br />3. <strong>形状不承担结论</strong>：Voronoi、星图、飞线、年轮是<strong>理解处境的隐喻</strong>，面积、边界、连线长度没有统计意义，不得被读成成功率或人流方向。<br />4. <strong>计划是草稿</strong>：任务、方向、沙盘路线都可以改、可以停、可以放弃；系统不把“坚持”当作正确。<br />5. <strong>能降级才算完成</strong>：每个新功能必须有不白屏的失败态；平台不可用时退回本机数据，主流程仍可走完。<br />6. <strong>不制造焦虑</strong>：没有连续打卡、没有排行榜、没有逾期红字；衰减规则要解释、可关闭、最多 3 次。<br />7. <strong>动效与颜色必须可关闭、可读</strong>：所有动效遵循 <code>prefers-reduced-motion</code> 与顶栏「动效 关」；文字对比度按 WCAG AA。</p>
+<h3 id="1-4-设计边界-明确不做">1.4 设计边界（明确不做）</h3>
+<ul>
+<li>不做“成功率 / 上岸率 / 薪资预测”的展示，也不做概率化的“你适合”。</li>
+<li>不做人格测评、心理诊断、危机干预；遇到相关需求，提示转向专业机构。</li>
+<li>不要求登录、不拿账号换功能、不把本机数据上传作为使用前提。</li>
+<li>不伪造“同路人去向”、样本量、热度或实时性。</li>
+<li>不用暗黑模式诱导（预勾选、假倒计时、难找的退出、羞辱性文案）。</li>
+</ul>
+<hr />
+<h2 id="2-用户-场景与任务">2. 用户、场景与任务</h2>
+<h3 id="2-1-四类阶段用户">2.1 四类阶段用户</h3>
+<p>阶段由年龄、身份、体验历史与七维共同判定，<strong>只作为“先看哪批方向”的起点，不作为标签展示</strong>。</p>
+<div class="table-wrap"><table><thead><tr>
+<th>阶段</th>
+<th>典型画像</th>
+<th>此时最痛的问题</th>
+<th>界面给的第一个抓手</th>
+</tr></thead><tbody>
+<tr><td>在校探索期 <code>explore</code>（16–23）</td><td>在校高年级 / 即将毕业</td><td>方向太多、信息太杂，不知道先试什么</td><td>七维定位 + 方向清单 + 一条低成本体验任务</td></tr>
+<tr><td>初入职场期 <code>entry</code>（22–27）</td><td>工作 1–5 年，第一份工作定调</td><td>对口岗位的真实日常与预期不符</td><td>二阶检索 + 作战图代价 + 可迁移能力盘点</td></tr>
+<tr><td>转向抉择期 <code>pivot</code>（26–33）</td><td>已有存量经验，考虑转行</td><td>存量经验能不能迁移、窗口还剩多久</td><td>归属摘要 + 过渡带 + 沙盘推演</td></tr>
+<tr><td>稳态深耕期 <code>anchor</code>（32–45）</td><td>家庭与现金流约束变硬</td><td>不能归零重来，只能做增量</td><td>资源约束下的沙盘 + 阶段性胜利归档</td></tr>
+</tbody></table></div>
+<h3 id="2-2-三个高密度场景">2.2 三个高密度场景</h3>
+<div class="table-wrap"><table><thead><tr>
+<th>场景</th>
+<th>用户带着什么问题来</th>
+<th>域途的界面回应</th>
+</tr></thead><tbody>
+<tr><td>择校 / 选专业</td><td>“这个专业读了以后能做什么？我是不是选错了？”</td><td>城市与专业方向的真实讨论 + 17 条方向的可行性三档 + 一条可先试的任务</td></tr>
+<tr><td>转行</td><td>“我现在做土木 / 教师 / 运营，转什么才不会归零？”</td><td>可迁移经验、过渡带、资源消耗与一次性窗口</td></tr>
+<tr><td>跨城迁徙</td><td>“同样的年龄，在深圳和在县城，能走的路有什么不同？”</td><td>46 城近似属性、区域圈、城市讨论与原文链接</td></tr>
+</tbody></table></div>
+<h3 id="2-3-jobs-to-be-done">2.3 Jobs to be Done</h3>
+<p>1. 当我站在十字路口时，帮我<strong>看清自己站在哪</strong>，而不是先给我一个标签。<br />2. 当别人说“这条路好”时，帮我看<strong>这一步具体要付什么</strong>。<br />3. 当我做了一段时间后，帮我<strong>对比起点与现在</strong>，判断是否还要继续。<br />4. 当我停下来时，允许我<strong>暂停而不被判定为失败</strong>。</p>
+<h3 id="2-4-情绪曲线与设计回应">2.4 情绪曲线与设计回应</h3>
+<pre><code>进入：不安 / 好奇
+  → 第 1 步：被看见（“原来我的处境可以被描述清楚”）
+  → 第 2 步：世界变大（“同一座城市，也有不同活法”）
+  → 第 3 步：代价具体（“这条路要消耗什么，我愿不愿意付”）
+  → 第 4 步：可以行动（“先做一件小事，而不是先做不可逆的决定”）
+  → 回看：可以继续（“我变了没有？还想走吗？”）</code></pre>
+<p>设计回应：语气保持平静、句子短、不喊口号；用信息层级而不是情绪渲染制造“看清”的感觉；在用户可能焦虑的位置（进度、样本不足、失败态）优先给<strong>可退出与可核对</strong>，不给催促。</p>
+<hr />
+<h2 id="3-信息架构与导航">3. 信息架构与导航</h2>
+<h3 id="3-1-路由与页面">3.1 路由与页面</h3>
+<div class="table-wrap"><table><thead><tr>
+<th>路由</th>
+<th>页面</th>
+<th>说明</th>
+</tr></thead><tbody>
+<tr><td><code>#/</code></td><td><code>YutuApp</code> → <code>Shell</code> + 四步</td><td>业务首页；首次进入播放开篇</td></tr>
+<tr><td><code>#/sandbox</code></td><td><code>Sandbox</code></td><td>六格确定性推演，独立页，共用数据层</td></tr>
+<tr><td><code>#/video</code></td><td><code>ManualVideo</code></td><td>10:23 产品说明讲解片，独立放映页</td></tr>
+<tr><td>其它</td><td>重定向 <code>#/</code></td><td>静态托管兜底</td></tr>
+</tbody></table></div>
+<p>技术约束：<code>HashRouter</code>（静态托管下刷新不 404）；沙盘与讲解片懒加载，不进入首屏主包。</p>
+<h3 id="3-2-三层导航">3.2 三层导航</h3>
+<div class="table-wrap"><table><thead><tr>
+<th>层级</th>
+<th>视觉</th>
+<th>回答的问题</th>
+<th>示例</th>
+</tr></thead><tbody>
+<tr><td>两区</td><td><code>我的处境</code> / <code>我的成长</code></td><td>我在“看世界”还是在“走一步”？</td><td>第 1–3 步属于处境；第 4 步属于成长</td></tr>
+<tr><td>四步条</td><td><code>STEP 0N · 名称</code></td><td>我在主流程的哪一步？</td><td><code>STEP 03 · 方向与推演</code></td></tr>
+<tr><td>页内视图</td><td>子页签 / <code>0N / 名称</code></td><td>这一页内部先看什么、再看什么？</td><td><code>01 / 方向清单</code>、<code>02 / 作战图</code>、<code>03 / 归属摘要</code></td></tr>
+</tbody></table></div>
+<p>规则：步骤编号一律带 <code>STEP</code> 前缀；页内板块用 <code>0N /</code> 且只在本页递增；局部流程用 <code>① ② ③</code>。三层编号不互相借用。</p>
+<h3 id="3-3-全局外壳-shell">3.3 全局外壳 Shell</h3>
+<pre><code>#yutu2
+├─ .y-chrome（吸顶）
+│  ├─ .y-head：品牌「域途」+ 主张 + 数据状态 / 闭环 / 动效 / 更多
+│  ├─ .y-realms：① 我的处境 ② 我的成长
+│  ├─ .y-steps：四步条（当前步骤彩玻璃）
+│  └─ .y-step-progress：第 N/4 步 + 解锁状态 + 手势提示
+├─ .y-glance：阶段 / 城市 / 方向 / 归属域 / 胜利数 / 候选数 / 七维指纹
+├─ .y-main：四步内容
+├─ .y-page-foot：数据来源、说明书、背景说明
+└─ .y-toast：操作反馈</code></pre>
+<ul>
+<li><strong>首次使用简化</strong>：没有同步状态、没有衰减提醒、没有初始示例提示条，第一次进来只有品牌、导航与表单本身。</li>
+<li><strong>动效开关</strong>：跟随系统之外的第二层降级，写入本机 <code>yutu.motionOff</code>，适合低性能设备。</li>
+<li><strong>回到顶部</strong>：滚动超过 520px 出现，长页不强迫用户手动回顶。</li>
+</ul>
+<h3 id="3-4-开篇-overture">3.4 开篇 Overture</h3>
+<p>首次进入主流程播放约 <strong>8.65 秒</strong>：水束落下 → 涟漪铺开 → Voronoi 板块回正 → 「泻水置平地，各自东西南北流」逐字浮现 → 退潮。</p>
+<ul>
+<li>纯装饰、不承载数据；可点击 / 按键跳过；<code>Tab</code> 保留焦点顺序。</li>
+<li>声音默认开，只影响本次开篇，不持久化；右下「声音 开/关」。</li>
+<li><code>?overture=1</code> 重播；<code>?demo=1</code> 进入强制有声的路演模式。</li>
+<li><code>prefers-reduced-motion</code> 或「动效 关」下退化为静态、低对比版本。</li>
+<li>目的：在不动用数据的前提下，先建立“流向不同 ≠ 走错”的世界观，并让后续的 Voronoi / 星图 / 飞线有统一的视觉语法。</li>
+</ul>
+<h3 id="3-5-全局覆盖层清单">3.5 全局覆盖层清单</h3>
+<div class="table-wrap"><table><thead><tr>
+<th>覆盖层</th>
+<th>触发</th>
+<th>设计要点</th>
+</tr></thead><tbody>
+<tr><td>数据来源面板</td><td>顶部「数据」/ 每页来源入口</td><td>五级来源 + 逐图表口径 + 缺口登记</td></tr>
+<tr><td>同步状态</td><td>顶部状态 chip</td><td>在线 / 本地存储模式；失败不白屏</td></tr>
+<tr><td>「更多」菜单</td><td>顶部「更多」</td><td>重看开篇、路演模式、沙盘、说明书、讲解片、数据来源</td></tr>
+<tr><td>陪伴 / 说明气泡</td><td>首次或关键节点</td><td>只解释，不催促；可关闭</td></tr>
+<tr><td>方向星图</td><td>第 3 步「方向星图」</td><td>420ms 进入；Esc / 点击背景退出</td></tr>
+<tr><td>二阶深挖抽屉</td><td>第 3 步「选它 · 深挖」</td><td>桌面右侧抽屉，移动端底部 sheet</td></tr>
+<tr><td>经验星云</td><td>第 4 步「经验星云」</td><td>公共复盘的空间化浏览，不做排名</td></tr>
+<tr><td>闭环聚焦</td><td>第 4 步「聚焦」</td><td>螺旋图铺满；保留退出</td></tr>
+<tr><td>归档完成卡</td><td>归档成功</td><td>600ms 落定；只报“记录了”，不评判</td></tr>
+<tr><td>确认弹窗</td><td>清空本机 / 放弃等</td><td>写清“会删什么 / 不会删什么”</td></tr>
+<tr><td>Toast</td><td>操作反馈</td><td>4.2s 自动消失；不阻断</td></tr>
+</tbody></table></div>
+<hr />
+<h2 id="4-核心流程">4. 核心流程</h2>
+<h3 id="4-1-首次-15-分钟">4.1 首次 15 分钟</h3>
+<pre><code>第 1 步 填写信息（约 6 分钟）
+  → 七维向量 + 阶段判定 + 填写质量
+第 2 步 了解环境（约 3 分钟）
+  → 定位城市 → 区域圈 → 人群 → 证据 → 原文
+第 3 步 方向与推演（约 5 分钟）
+  → 方向清单 → 选一条 → 二阶深挖 → 代价与清单 → 归属摘要
+第 4 步 成长闭环（约 1 分钟）
+  → 领取 1 条体验任务，离开</code></pre>
+<h3 id="4-2-一轮完整闭环-1-4-周">4.2 一轮完整闭环（1–4 周）</h3>
+<pre><code>体验任务（doing） → 标记完成（done） → 停靠自省（三问）
+  → 归档（keep / revise / rest / switch） → 处境漂移 ΔS
+  → 回看落点：方向是否改变？
+      ├─ 没变：继续本轮 / 开启下一轮
+      └─ 变了：回第 1 步重填（历史记录保留）</code></pre>
+<h3 id="4-3-任务状态机">4.3 任务状态机</h3>
+<div class="table-wrap"><table><thead><tr>
+<th>状态</th>
+<th>入口</th>
+<th>界面表达</th>
+<th>允许的下一步</th>
+</tr></thead><tbody>
+<tr><td><code>doing</code> 进行中</td><td>领取 / 自定义</td><td>中性进度；不催</td><td>完成 / 搁置 / 放弃</td></tr>
+<tr><td><code>done</code> 已完成</td><td>标记完成</td><td>可进入停靠</td><td>停靠三问 → 归档</td></tr>
+<tr><td><code>hold</code> 暂时搁置</td><td>主动搁置</td><td>不标红、不扣分</td><td>恢复 / 放弃</td></tr>
+<tr><td><code>drop</code> 选择放弃</td><td>主动放弃</td><td><strong>首次放弃记入处境</strong>，是成长记录</td><td>重新领取 / 换一条</td></tr>
+</tbody></table></div>
+<p>设计要点：没有“连续打卡”，没有“逾期”，没有排行榜；放弃不弹羞辱性确认，只问“要不要留一句原因”。</p>
+<h3 id="4-4-沙盘支线-10-分钟">4.4 沙盘支线（10 分钟）</h3>
+<pre><code>#/sandbox → 6 格 × 1 季度 = 18 个月
+  → 预设动作 或 写下自己的路（投入强度 + 六体分类）
+  → 真实原文检索 + 资源消耗（不推断七维变化）
+  → 与「维持现状」三栏对照
+  → 采纳为计划 → 最多 4 条体验任务写入工作台</code></pre>
+<h3 id="4-5-降级与失败路径">4.5 降级与失败路径</h3>
+<div class="table-wrap"><table><thead><tr>
+<th>失败点</th>
+<th>界面必须做什么</th>
+<th>不允许做什么</th>
+</tr></thead><tbody>
+<tr><td>平台接口不可用</td><td>顶部显示「本地存储模式」，主流程仍可完成</td><td>白屏、丢表单、假装已同步</td></tr>
+<tr><td>检索无命中</td><td>写「没有检索到与「X」直接相关的原文」并给检索词</td><td>用通用内容冒充个体结论</td></tr>
+<tr><td>样本不足</td><td>显示“暂无公开复盘 / 样本不足”</td><td>画一个像有数据的图</td></tr>
+<tr><td>导出失败</td><td>提示改用系统录屏 / 打印，保留当前内容</td><td>静默失败</td></tr>
+<tr><td>用户清空本机</td><td>明确“只影响本机，不删平台旧记录”</td><td>模糊表述导致误删</td></tr>
+</tbody></table></div>
+<hr />
+<h2 id="5-逐页设计规格">5. 逐页设计规格</h2>
+<h3 id="5-1-step-01-填写信息">5.1 STEP 01 · 填写信息</h3>
+<p><strong>页面目标</strong>：把“我是谁、我现在的约束是什么”变成系统可读的七维处境，并让用户第一次感到“被准确看见”。</p>
+<p><strong>结构</strong></p>
+<pre><code>页头（STEP 01 · 处境 + 一句话）
+├─ 成长变化条（有历史时）
+├─ 快速定位（城市 / 年龄 / 身份 / 方向）
+├─ 主表单
+│  ├─ 01 / 基本事实（城市、年龄、城乡、身份、方向）
+│  ├─ 02 / 结构化测量（经济、家庭、行业、体验、探索五组）
+│  └─ 03 / 校准（七维微调）
+├─ 右侧判定卡（sticky）：阶段、七维、填写质量
+└─ 底部唯一主按钮：进入第 2 步</code></pre>
+<p><strong>关键设计</strong></p>
+<ul>
+<li>表单与判定分离：左填写、右判定，桌面端 sticky；移动端判定卡后置。</li>
+<li>方向必填但只要求“写大类即可”（如土木、护理、电商运营），缺失时聚焦 + 行内提示，不弹窗羞辱。</li>
+<li>结构化测量“应用这组测量”才写入；也可以手动校准。</li>
+<li>阶段只显示“当前阶段 + 判定依据”，不显示“你就是这样的人”。</li>
+<li>七维用条形 + 数值 + 文字标签，不只靠颜色。</li>
+</ul>
+<p><strong>状态</strong></p>
+<div class="table-wrap"><table><thead><tr>
+<th>状态</th>
+<th>表达</th>
+</tr></thead><tbody>
+<tr><td>空</td><td>快速定位可见；判定卡显示“还差哪些信息”</td></tr>
+<tr><td>部分填写</td><td>显示完成度与质量提示，不阻止进入下一步</td></tr>
+<tr><td>矛盾</td><td>行内提示“有需照护成员但每周照护为 0，请核对”，不替用户圆过去</td></tr>
+<tr><td>历史档案</td><td>顶部成长变化条，可点开对比起点</td></tr>
+</tbody></table></div>
+<p><strong>验收</strong>：不填方向时无法进入第 2 步；七维可在右侧实时预览；旧数据可回读；移动端 360px 不横向溢出。</p>
+<h3 id="5-2-step-02-了解你所处的环境">5.2 STEP 02 · 了解你所处的环境</h3>
+<p><strong>页面目标</strong>：先看地，再谈路；让用户理解“同一座城市内部也有不同处境”，且所有判断都有可点开的原文。</p>
+<p><strong>结构</strong></p>
+<pre><code>页头（STEP 02 · 环境 + 城市 / 阶段 / 邻城事实）
+├─ 本步结论（最多一条 insight）
+├─ 01 / 地图（主卡，唯一主角）
+│  └─ Leaflet / OSM + 城市点 + 约 2.5° 影响圈 + 资料点 / 飞线开关
+└─ 02 / 城市与讨论（侧栏两页签）
+   ├─ 城市：岗位密度、生活成本、区域均值（APPROX）
+   └─ 讨论：知乎真实快照 + 原文链接（REAL）</code></pre>
+<p><strong>关键设计</strong></p>
+<ul>
+<li>飞线<strong>只表示资料归属 / 信息密度</strong>，不代表人流方向，也不代表成功率；图例旁常驻这句话。</li>
+<li>城市属性标 <code>APPROX</code>；讨论标 <code>REAL</code> 并展示快照时间。</li>
+<li>侧栏自动轮播 3s，悬停暂停；用户一操作就停，不抢控制权。</li>
+<li>没命中方向时直接写“未直接提到”，不拿通用内容补齐。</li>
+<li>地图控制收在一行：重定位 / 图层 / 资料开关 / 说明折叠。</li>
+</ul>
+<p><strong>状态</strong>：无城市 → 提示先完成第 1 步；无讨论 → 诚实空态；离线 → 地图降级为静态结构，原文入口保留。</p>
+<p><strong>验收</strong>：任意讨论可打开原文；飞线图例包含“非人流”说明；城市切换后结论与讨论同步；移动端地图在前、侧栏在后。</p>
+<h3 id="5-3-step-03-方向与推演">5.3 STEP 03 · 方向与推演</h3>
+<p><strong>页面目标</strong>：把这一阶段的方向摊开，让用户看到每条路的可行性、代价与张力，并形成自己的候选，而不是得到“最佳答案”。</p>
+<p><strong>三个视图（共享候选与选定状态）</strong></p>
+<div class="table-wrap"><table><thead><tr>
+<th>视图</th>
+<th>回答的问题</th>
+<th>主结构</th>
+</tr></thead><tbody>
+<tr><td><code>01 方向清单</code></td><td>有哪些路？哪条现在能做？</td><td>页头 → 三步流程 → 结论 → 你的想法（折叠）→ 检索依据 → 方向列表 + 侧栏</td></tr>
+<tr><td><code>02 作战图</code></td><td>每条路要消耗什么？</td><td><code>01 / 主图</code>（近 / 中 / 外三圈）→ <code>02 / 代价</code>（资源 / 代价 / 候选）→ 折叠 <code>03 / 关系</code></td></tr>
+<tr><td><code>03 归属摘要</code></td><td>我和谁更像？迁移空间在哪？</td><td>四指标 → 结论 → S / T / 逐维贡献 + 侧栏 C / R / 模型边界 / 导出</td></tr>
+</tbody></table></div>
+<p><strong>关键设计</strong></p>
+<ul>
+<li>可行性只用三档：当前可做 / 需补条件 / 条件不足；展开看判定依据。</li>
+<li>候选最多 4 条，常驻顶部，方便横向比较；不做“最佳推荐”。</li>
+<li>二阶深挖是“更细的检索”，会去重并保留原文链接。</li>
+<li>作战图不设“主攻 / 敌军”，张力来自条件，不来自人；近 / 中 / 外圈对应三档可行性。</li>
+<li>归属摘要是 SET 四段，不是二维投影；必须写明“相似度是路由，不是标签”。</li>
+<li>摘要可复制为 Markdown、可下载；导出内容与界面口径一致。</li>
+</ul>
+<p><strong>状态</strong>：无可做方向 → 先列“需补条件”与缺口；无候选 → 提示最多可选 4 条；样本不足 → 不画分布；模型未校准 → 常驻 <code>HEURISTIC</code> 标识。</p>
+<p><strong>验收</strong>：切换三视图不丢候选；候选超过 4 条有明确上限提示；任意代价可回到方向或原文；摘要包含模型边界。</p>
+<h3 id="5-4-step-04-成长闭环">5.4 STEP 04 · 成长闭环</h3>
+<p><strong>页面目标</strong>：让“改变”发生在走完一次之后，而不是想清楚的那天；同时允许暂停、放弃与回看。</p>
+<p><strong>四个区</strong></p>
+<pre><code>01 / 闭环顺序：当前步骤卡 + 完整六步（默认折叠）
+02 / 闭环全貌：螺旋年轮 + 关键指标 + 一个主动作
+03 / 本轮工作区：体验工作台 / 停靠驿站
+04 / 档案与同伴：胜利档案墙 / 同伴经验域</code></pre>
+<p><strong>六站</strong>：领取 → 线下体验 → 标记完成 → 停靠三问 → 归档 → 回看落点。</p>
+<p><strong>关键设计</strong></p>
+<ul>
+<li>每轮只强调一个主动作；六站点默认收进“完整六步”，减少重复。</li>
+<li>工作台支持领取参考任务或自定义（至少 4 个字 + 六体分类）；任务带出处、前置条件、风险、完成标准。</li>
+<li>三问可留空，但无有效内容不会进校验池；不逼迫写“感悟”。</li>
+<li>归档四个选择（维持 / 修改 / 休整 / 更换）权重相同，界面不暗示哪个更“正确”。</li>
+<li>处境是否变化默认“没有变化”，只有用户选择“有一点变化”才小幅漂移；系统不默认成长必然移动位置。</li>
+<li>首次放弃记入处境，作为成长记录，不惩罚。</li>
+<li>同伴经验域：复盘先进校验池（仅本人可见），满 3 个不同用户标记有效才升级为公共节点；讨论 / 素材写入前脱敏；不排名、不展示薪资。</li>
+<li>档案墙提供记忆 / 曲线 / 档案三个视图；成长河可对比两点，末端标“现在”。</li>
+</ul>
+<p><strong>状态</strong>：无任务 → 空态引导领取；无归档 → 解释“完成一次并归档后出现”；复盘待校验 → 只对自己可见；无公开复盘 → “暂无公开复盘”，不编造。</p>
+<p><strong>验收</strong>：四区编号完整；当前步骤卡只出现一个主按钮；归档后能看到前后七维变化；放弃不出现惩罚性文案。</p>
+<h3 id="5-5-沙盘-sandbox">5.5 沙盘 <code>#/sandbox</code></h3>
+<p><strong>页面目标</strong>：在不动真实处境的前提下，把“按这套规则走 18 个月”的代价与落点摆出来，并与“维持现状”对照。</p>
+<p><strong>结构</strong></p>
+<pre><code>独立页头（沙盘推演 + 一句话）
+├─ 主张（未来不是预测出来的，是摆出来看的）
+├─ 未完成第 1 步提示（按需）
+├─ 当前处境四卡：位置 / 阶段 / 归属 / 现金与精力
+├─ 棋盘：6 格 × 1 季度
+├─ 动作面板：6 个预设动作 + 写下自己的路
+├─ 结果对照：行动后 / 维持现状 / 差异
+└─ 采纳为计划（最多 4 条体验任务）</code></pre>
+<p><strong>关键设计</strong></p>
+<ul>
+<li>预设动作是规则，不是推荐；每个动作的成本与效果表公开，无随机数。</li>
+<li>自定义路径只记录“你决定做这一步”、投入强度与检索原文，<strong>不推断七维变化</strong>。</li>
+<li>每格无论动不动，时间成本都会让经济压力加一；现金 / 精力是余量。</li>
+<li>结果三栏并排（窄屏收为对比表）；<code>维持现状</code> 是对照，不是“失败”。</li>
+<li>采纳写进任务，但不改处境与档案；界面明确“这是计划，不是结果”。</li>
+</ul>
+<p><strong>验收</strong>：规则可解释；无随机；采纳后回到主流程能看到新任务；不改处境；移动端棋盘不横向溢出。</p>
+<h3 id="5-6-讲解片-video">5.6 讲解片 <code>#/video</code></h3>
+<p><strong>页面目标</strong>：用 10 分 23 秒把产品说明、四步操作、知乎生态与场景价值讲清楚；可在线看、可导出。</p>
+<p><strong>规格</strong>：10 章 / 41 镜头 / 1920×1080 Canvas；AI 旁白（Edge TTS · Yunyang）+ 逐句字幕 + 真实配乐（Kevin MacLeod，CC BY 4.0）；播放器支持旁白开关、配乐音色、音量、倍速、全屏、导出（MP4 优先 / WebM 兜底，烧录字幕）；<code>?t=3:24</code> 深链到某一章。</p>
+<p><strong>设计要点</strong>：画面只出现截图、要点、引语，不堆字；旁白逐句门控，话没说完不切镜；导出包含旁白 + 配乐 + 字幕；提供「下载讲稿 / 字幕」；封面明确“不会给你未来”的立场。</p>
+<h3 id="5-7-使用说明书">5.7 使用说明书</h3>
+<p><code>public/manual.html</code> 与 <code>docs/域途-使用说明书.md/.docx</code> 同步：开篇 / 四步 / 沙盘 / 数据隐私 / 快捷键 / 5 分钟演示动线 / FAQ / 术语表。设计上作为“可打印的一页纸 + 可搜索的网页”，不重复产品说明计划书的论证。</p>
+<h3 id="5-8-全局覆盖层与反馈">5.8 全局覆盖层与反馈</h3>
+<ul>
+<li><strong>数据来源面板</strong>：五级标签（REAL / SELF / CURATED / APPROX / HEURISTIC）+ 逐图表口径 + “只看不足”。</li>
+<li><strong>同步 / 降级</strong>：状态 chip 只表达事实，不制造焦虑；失败时说明“还能做什么”。</li>
+<li><strong>确认弹窗</strong>：写清“删什么 / 不删什么 / 能否恢复”；危险操作按钮不与主按钮同色。</li>
+<li><strong>Toast</strong>：4.2s 自动消失；不阻断；同一事件不重复弹。</li>
+<li><strong>空态</strong>：一句事实 + 一个可行下一步；不用插图掩盖缺失。</li>
+</ul>
+<hr />
+<h2 id="6-设计系统">6. 设计系统</h2>
+<h3 id="6-1-视觉母题-水下-退潮-彩玻璃">6.1 视觉母题：水下 → 退潮 → 彩玻璃</h3>
+<p>同一世界的三种光学层，不是三套皮肤：</p>
+<div class="table-wrap"><table><thead><tr>
+<th>层</th>
+<th>用途</th>
+<th>视觉</th>
+</tr></thead><tbody>
+<tr><td>水下</td><td>第 1–2 步：沉浸、显影</td><td>深蓝玻璃、焦散线、低对比水光</td></tr>
+<tr><td>退潮</td><td>第 2–3 步：证据露出</td><td>沙金、海岸线、等高线擦除</td></tr>
+<tr><td>彩玻璃</td><td>第 3–4 步：分岔与拼合</td><td>暖金扫光、年轮光环、玻璃高光</td></tr>
+</tbody></table></div>
+<p>环境层（叶面水珠照片、光晕、噪点）只做背景，不承载数据、不拦截点击；<code>#yutu2</code> 本身不加 <code>backdrop-filter</code>（会破坏 fixed 覆盖层定位），磨砂只加在主要容器上。</p>
+<h3 id="6-2-颜色令牌-当前生效的暗色主题">6.2 颜色令牌（当前生效的暗色主题）</h3>
+<div class="table-wrap"><table><thead><tr>
+<th>语义</th>
+<th>令牌</th>
+<th>值</th>
+<th>用途</th>
+</tr></thead><tbody>
+<tr><td>页面底</td><td><code>--y-bg</code></td><td><code>#1a2742</code></td><td>深蓝底</td></tr>
+<tr><td>主表面</td><td><code>--y-surface</code></td><td><code>#21314f</code></td><td>卡片</td></tr>
+<tr><td>次表面</td><td><code>--y-surface2</code></td><td><code>#283a5c</code></td><td>数据卡 / 证据卡</td></tr>
+<tr><td>主文字</td><td><code>--y-ink</code></td><td><code>#eef4ff</code></td><td>标题、正文</td></tr>
+<tr><td>次文字</td><td><code>--y-ink2</code></td><td><code>#c7d5ee</code></td><td>说明</td></tr>
+<tr><td>弱文字</td><td><code>--y-muted</code></td><td><code>#aebdd7</code></td><td>注释、脚注</td></tr>
+<tr><td>描边</td><td><code>--y-line</code></td><td><code>rgba(178,205,255,.24)</code></td><td>卡片边</td></tr>
+<tr><td>强描边</td><td><code>--y-line2</code></td><td><code>rgba(190,215,255,.36)</code></td><td>输入、分隔</td></tr>
+<tr><td>主强调</td><td><code>--y-accent</code></td><td><code>#8dbdff</code></td><td>链接、焦点环</td></tr>
+<tr><td>品牌高光</td><td><code>--y-brand</code></td><td><code>#b9d4ff</code></td><td>品牌字、选中</td></tr>
+<tr><td>暖金</td><td><code>--y-amber</code></td><td><code>#f7cd78</code></td><td>关键强调、经济维度</td></tr>
+<tr><td>暖金 2</td><td><code>--y-warm</code></td><td><code>#f0bd6e</code></td><td>沙金、步骤 3</td></tr>
+<tr><td>平静绿</td><td><code>--y-calm</code></td><td><code>#8fd6c0</code></td><td>完成、有效</td></tr>
+<tr><td>风险</td><td><code>--y-red</code></td><td><code>#ff9b8b</code></td><td>风险、家庭维度</td></tr>
+<tr><td>夜间沉浸</td><td><code>--night</code></td><td><code>#101c33</code></td><td>星图、聚焦</td></tr>
+</tbody></table></div>
+<p>规则：正文只放在 surface / 半透明纸面上；数据色最多 6 个，且必须配文字、形状或标签；高饱和只留给主按钮与当前步骤。</p>
+<h3 id="6-3-每步光色">6.3 每步光色</h3>
+<div class="table-wrap"><table><thead><tr>
+<th>步骤</th>
+<th><code>data-step</code></th>
+<th>accent</th>
+<th>语义</th>
+</tr></thead><tbody>
+<tr><td>填写信息</td><td><code>1</code></td><td><code>#4fc9e6</code> 水青</td><td>沉浸、显影</td></tr>
+<tr><td>了解环境</td><td><code>2</code></td><td><code>#4fc9e6</code> 水青</td><td>退潮后的证据</td></tr>
+<tr><td>方向与推演</td><td><code>3</code></td><td><code>#d8bf8c</code> 沙金</td><td>分岔、观察</td></tr>
+<tr><td>成长闭环</td><td><code>4</code></td><td><code>#e2aa2e</code> 玻璃琥珀</td><td>拼合、透光</td></tr>
+<tr><td>沙盘</td><td><code>sandbox</code></td><td><code>#d8bf8c</code> 沙金</td><td>实体推演</td></tr>
+</tbody></table></div>
+<h3 id="6-4-字体与排版">6.4 字体与排版</h3>
+<ul>
+<li>标题：<code>--y-serif: 'Songti SC', 'Noto Serif CJK SC', 'Source Han Serif SC', 'STSong', 'SimSun', serif</code>；用于页面标题、章节标题、引语。</li>
+<li>正文：<code>'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', system-ui, sans-serif</code>。</li>
+<li>等宽：<code>ui-monospace, SFMono-Regular, Menlo, monospace</code>；用于编号、时间码、坐标。</li>
+<li>页面标题 28–38 / 1.2 / 700；区块标题 18–20 / 1.35 / 680；卡片标题 15–16 / 1.45 / 660；正文 13 / 1.75；注释 11 / 1.6。</li>
+<li>数字用 <code>font-variant-numeric: tabular-nums</code>；单位、口径、来源与数字同屏。</li>
+</ul>
+<h3 id="6-5-间距-圆角-阴影">6.5 间距、圆角、阴影</h3>
+<div class="table-wrap"><table><thead><tr>
+<th>项</th>
+<th>值</th>
+</tr></thead><tbody>
+<tr><td>间距</td><td>4 / 8 / 12 / 16 / 24 / 32 / 48</td></tr>
+<tr><td>圆角</td><td><code>--y-r: 12px</code>（主卡）/ <code>--y-rs: 8px</code>（小件）/ 18–24px（沉浸面板）</td></tr>
+<tr><td>阴影</td><td><code>--shadow-soft: 0 4px 12px rgba(62,52,38,.07)</code>；<code>--shadow-hover: 0 8px 20px rgba(62,52,38,.1)</code>；沉浸面板另加内高光</td></tr>
+<tr><td>容器</td><td>主内容最大约 1180px；长文与表单按 12 列栅格，侧栏 320–440px</td></tr>
+<tr><td>断点</td><td>980 / 900 / 860 / 820 / 760 / 640 / 600 / 520 / 420px</td></tr>
+</tbody></table></div>
+<h3 id="6-6-组件清单">6.6 组件清单</h3>
+<div class="table-wrap"><table><thead><tr>
+<th>组件</th>
+<th>类 / 文件</th>
+<th>职责</th>
+</tr></thead><tbody>
+<tr><td>全局外壳</td><td><code>Shell.tsx</code> / <code>.y-chrome</code></td><td>品牌、两区、四步条、进度、更多、数据状态</td></tr>
+<tr><td>卡片</td><td><code>.y-card</code> / <code>.y-card--data</code> / <code>.y-card--evidence</code></td><td>主卡 / 数据卡 / 证据卡三级</td></tr>
+<tr><td>图表外壳</td><td><code>ChartFrame.tsx</code></td><td>eyebrow、标题、操作、图例、空态、脚注</td></tr>
+<tr><td>来源徽标</td><td><code>DataSourceBadge.tsx</code></td><td>五级来源标签 + 口径</td></tr>
+<tr><td>步骤条</td><td><code>.y-steps</code> / <code>.y-nav-step</code></td><td>四步导航 + 解锁状态</td></tr>
+<tr><td>子页签</td><td><code>.y-subview</code> / <code>.y-sub-rail</code></td><td>页内三视图 / 闭环子页签</td></tr>
+<tr><td>按钮</td><td><code>.y-btn</code> / <code>.y-btn-main</code> / <code>.y-btn-s</code> / <code>.y-btn-danger</code></td><td>主 / 次 / 小 / 危险</td></tr>
+<tr><td>状态 chip</td><td><code>.y-chip</code> / <code>-b</code> / <code>-c</code> / <code>-w</code> / <code>-r</code></td><td>中性 / 蓝 / 青 / 暖 / 风险</td></tr>
+<tr><td>方向卡</td><td><code>DirectionChecklist.tsx</code></td><td>可行性三档、候选、深挖、代价</td></tr>
+<tr><td>地图</td><td><code>GisMap.tsx</code></td><td>城市点、影响圈、资料点、飞线</td></tr>
+<tr><td>作战图</td><td><code>CampaignMap.tsx</code></td><td>近 / 中 / 外圈、资源与代价</td></tr>
+<tr><td>螺旋 / 年轮</td><td><code>LoopMap.tsx</code> / <code>FlowerBloom.tsx</code></td><td>闭环全貌、轮次累积</td></tr>
+<tr><td>成长河</td><td><code>GrowthRiver.tsx</code></td><td>七维随时间的堆叠轨迹</td></tr>
+<tr><td>趋势图</td><td><code>TrendChart.tsx</code></td><td>单维变化</td></tr>
+<tr><td>星图 / 星云</td><td><code>DirectionSky.tsx</code> / <code>PeerNebula.tsx</code></td><td>方向与经验的空间化浏览</td></tr>
+<tr><td>工作台</td><td>第 4 步组件</td><td>任务领取、状态、停靠、归档</td></tr>
+<tr><td>抽屉 / 底部 sheet</td><td>二阶深挖</td><td>桌面右侧、移动端底部</td></tr>
+<tr><td>空态 / 骨架</td><td><code>.y-loading</code> / 空态块</td><td>诚实空态；不伪造数据</td></tr>
+<tr><td>Toast / 确认</td><td><code>.y-toast</code> / 确认弹窗</td><td>反馈与危险操作</td></tr>
+</tbody></table></div>
+<h3 id="6-7-图标与插画">6.7 图标与插画</h3>
+<ul>
+<li>图标线性、细笔画、1.5–2px；不使用多套图标混搭。</li>
+<li>插画只用项目原创 / AI 生成（已披露）/ Unsplash，授权登记见 <code>docs/ASSET-LICENSES.md</code>。</li>
+<li>叶面水珠与光晕是环境层，不承载信息；亮部不压正文。</li>
+<li>深色沉浸视图统一 <code>night + #E9F2ED</code>，不与亮色卡片混用。</li>
+</ul>
+<h3 id="6-8-层级与玻璃规则">6.8 层级与玻璃规则</h3>
+<ul>
+<li>图层：环境背景 &lt; 内容 &lt; 吸顶 chrome &lt; 覆盖层 / 抽屉 &lt; 弹窗 &lt; Toast。</li>
+<li><code>#yutu2</code> 不加 <code>backdrop-filter</code>；磨砂只加在主容器，嵌套小面不重复叠加。</li>
+<li>玻璃卡片内的文字必须先保证对比度，再谈透明；正文不直接落在照片上。</li>
+<li>地图瓦片与图表绘图区允许亮色内嵌面，但控件与外框仍用同一套玻璃。</li>
+</ul>
+<hr />
+<h2 id="7-动效与反馈">7. 动效与反馈</h2>
+<h3 id="7-1-原则">7.1 原则</h3>
+<p>动效必须回答三个问题：<strong>解释了什么、何时出现、关闭后是否仍能完成任务</strong>。常规交互 ≤500ms；翻书切页 700–800ms；环境动效低频、低对比。</p>
+<h3 id="7-2-令牌">7.2 令牌</h3>
+<div class="table-wrap"><table><thead><tr>
+<th>令牌</th>
+<th>值</th>
+<th>用途</th>
+</tr></thead><tbody>
+<tr><td><code>--motion-fast</code></td><td>160–180ms</td><td>hover、颜色、焦点环</td></tr>
+<tr><td><code>--motion-base</code></td><td>240ms</td><td>按钮、卡片、折叠</td></tr>
+<tr><td><code>--motion-slow</code></td><td>300–320ms</td><td>面板小转场</td></tr>
+<tr><td><code>--motion-enter</code></td><td>420ms</td><td>步骤切换、聚焦、列表入场</td></tr>
+<tr><td><code>--motion-ambient</code></td><td>18s（环境 72s）</td><td>流光、背景漂移</td></tr>
+<tr><td><code>--ease-out</code></td><td><code>cubic-bezier(.22,1,.36,1)</code></td><td>进入、hover</td></tr>
+<tr><td><code>--ease-in-out</code></td><td><code>cubic-bezier(.65,0,.35,1)</code></td><td>呼吸类</td></tr>
+<tr><td><code>--ease-spring</code></td><td><code>cubic-bezier(.16,1,.3,1)</code></td><td>落定、磁吸</td></tr>
+</tbody></table></div>
+<h3 id="7-3-关键动效">7.3 关键动效</h3>
+<div class="table-wrap"><table><thead><tr>
+<th>动效</th>
+<th>触发</th>
+<th>时长</th>
+<th>关闭动效后</th>
+</tr></thead><tbody>
+<tr><td>步骤入场</td><td>切步</td><td>衬线标题揭幕 720ms + 焦点对焦 800ms</td><td>直接出现</td></tr>
+<tr><td>手势切步</td><td>左右滑 / ← →</td><td>760ms 3D 翻页（降级 560ms）</td><td>直接切换</td></tr>
+<tr><td>等高线擦除</td><td>非手势切步</td><td>950ms</td><td>隐藏</td></tr>
+<tr><td>按钮涟漪 / 悬浮</td><td>pointerdown / hover</td><td>620ms / 160–240ms</td><td>仅颜色变化</td></tr>
+<tr><td>表单缺失反馈</td><td>点击主按钮但方向为空</td><td>320ms 抖动 + 聚焦 + 行内提示</td><td>聚焦 + 行内红字</td></tr>
+<tr><td>数字滚动</td><td>归档数、候选数、相似度</td><td>420–480ms</td><td>直接显示</td></tr>
+<tr><td>折线绘制 / 七维条生长</td><td>进入视口</td><td>650–900ms</td><td>直接显示终值</td></tr>
+<tr><td>列表逐条浮入</td><td>挂载 / 切标签</td><td>420ms + 45ms 错峰</td><td>直接出现</td></tr>
+<tr><td>方向星图 / 经验星云 / 聚焦</td><td>点击</td><td>420ms spring</td><td>直接出现</td></tr>
+<tr><td>归档完成卡</td><td>归档成功</td><td>600ms spring</td><td>直接显示结果</td></tr>
+<tr><td>开篇水束 / 退潮</td><td>首次进入</td><td>约 8.65s</td><td>跳过 / 静态</td></tr>
+</tbody></table></div>
+<h3 id="7-4-降级">7.4 降级</h3>
+<ul>
+<li>系统 <code>prefers-reduced-motion</code> 与顶栏「动效 关」双重降级；背景退化为静态，转场变为直接切换，数字直接显示终值。</li>
+<li>动效关闭后，所有信息、操作与状态必须仍然完整可达。</li>
+<li>视频播放器的旁白 / 字幕 / 配乐均可单独关闭；导出默认烧录字幕。</li>
+</ul>
+<hr />
+<h2 id="8-数据可视化">8. 数据可视化</h2>
+<h3 id="8-1-voronoi-的用法与禁用">8.1 Voronoi 的用法与禁用</h3>
+<ul>
+<li><strong>用法</strong>：品牌隐喻与开篇装饰（<code>d3-delaunay</code> 仅用于 <code>Overture</code> 的板块），表达“环境限制下一个中心能覆盖的范围”，与产品的“处境—约束”同构。</li>
+<li><strong>禁用</strong>：不在归属计算与界面上画“Voronoi 单元”；面积、边界、单元大小没有统计意义，不得让用户读成成功率、覆盖人数或“你的地盘”。</li>
+<li><strong>归属表达</strong>：用 SET 四段（S 处境 / C 约束 / R 经验 / T 迁移）+ 七维条 + 文字，不用二维投影面积。</li>
+</ul>
+<h3 id="8-2-图表类型与选择">8.2 图表类型与选择</h3>
+<div class="table-wrap"><table><thead><tr>
+<th>图表</th>
+<th>回答的问题</th>
+<th>形式</th>
+<th>注意</th>
+</tr></thead><tbody>
+<tr><td>七维条 / 指纹</td><td>我现在处在什么位置</td><td>水平条 + 数值 + 标签</td><td>不只靠颜色；保留原始值</td></tr>
+<tr><td>成长河</td><td>我从哪里走到现在</td><td>七维归一化堆叠流</td><td>末端标“现在”；支持减弱动效</td></tr>
+<tr><td>单维曲线</td><td>某一维怎么变</td><td>折线 + 归档点</td><td>点可聚焦看原始值</td></tr>
+<tr><td>方向清单</td><td>有哪些路、哪条现在能做</td><td>列表 + 可行性三档</td><td>不做“最佳”排序</td></tr>
+<tr><td>作战图</td><td>每一步消耗什么</td><td>近 / 中 / 外三圈节点</td><td>不设主攻 / 敌军；张力来自条件</td></tr>
+<tr><td>归属摘要</td><td>我和谁更像、迁移空间</td><td>四指标 + 逐维贡献</td><td>明示 HEURISTIC；不画二维面积</td></tr>
+<tr><td>沙盘对照</td><td>行动后 vs 维持现状</td><td>三栏对照 / 对比表</td><td>无随机；规则公开</td></tr>
+<tr><td>经验星云</td><td>公共复盘在哪里</td><td>空间化节点</td><td>不排名、不显示薪资</td></tr>
+</tbody></table></div>
+<h3 id="8-3-来源与证据链">8.3 来源与证据链</h3>
+<div class="table-wrap"><table><thead><tr>
+<th>等级</th>
+<th>含义</th>
+<th>界面表达</th>
+</tr></thead><tbody>
+<tr><td><code>REAL</code></td><td>有外部来源，可核对</td><td>原文标题 + 链接 + 快照时间</td></tr>
+<tr><td><code>SELF</code></td><td>用户自己填写 / 产生</td><td>“你的自评 / 你的记录”</td></tr>
+<tr><td><code>CURATED</code></td><td>工程规则整理，不是外部样本</td><td>“规则整理 / 参考结构”</td></tr>
+<tr><td><code>APPROX</code></td><td>近似示意值</td><td>“近似值，不是权威统计”</td></tr>
+<tr><td><code>HEURISTIC</code></td><td>启发式模型，未校准</td><td>“未校准；1 分变化可能切换归属”</td></tr>
+</tbody></table></div>
+<p>规则：任何数字都要能挂上其中一类；没有依据的图不画，改为空态 + 缺口说明。逐图表依据统一收在「数据来源与口径 → 按图表看依据」。</p>
+<h3 id="8-4-空态与样本不足">8.4 空态与样本不足</h3>
+<ul>
+<li>无样本：显示“暂无公开复盘 / 样本不足”，不画零值图。</li>
+<li>命中不足：写清“未直接提到”，并保留检索词与原文入口。</li>
+<li>模型未校准：在图表脚注常驻“HEURISTIC / 未校准”，不只放在设置里。</li>
+<li>负数相似度：解释为“方向相对”，不要说“不相似”。</li>
+</ul>
+<hr />
+<h2 id="9-内容与文案">9. 内容与文案</h2>
+<h3 id="9-1-语气">9.1 语气</h3>
+<p>平静、具体、短句；第二人称；不喊口号、不制造紧迫；承认不知道。用“条件 / 代价 / 差异 / 现在可做”代替“应该 / 最好 / 成功”。</p>
+<h3 id="9-2-禁止措辞与替换">9.2 禁止措辞与替换</h3>
+<div class="table-wrap"><table><thead><tr>
+<th>禁止</th>
+<th>替换</th>
+</tr></thead><tbody>
+<tr><td>推荐你去……</td><td>与你的向量更接近的是……；差异在……</td></tr>
+<tr><td>建议先……</td><td>前置条件是……；当前可做的是……</td></tr>
+<tr><td>最适合你的方向</td><td>相似度最高的方向；稳定度为……</td></tr>
+<tr><td>这条路成功率高</td><td>该方向已知的资源消耗与风险是……</td></tr>
+<tr><td>同路人都去了……</td><td>当前没有去向城市字段；已有样本显示……（需授权 + 样本量）</td></tr>
+<tr><td>你应该早点转行</td><td>你当前的可迁移经验是……；窗口判断需要……</td></tr>
+<tr><td>系统预测你……</td><td>系统不预测；只能列出当前条件与代价</td></tr>
+</tbody></table></div>
+<h3 id="9-3-微文案模板">9.3 微文案模板</h3>
+<div class="table-wrap"><table><thead><tr>
+<th>场景</th>
+<th>模板</th>
+</tr></thead><tbody>
+<tr><td>空态</td><td>“还没有〔对象〕。从〔一个最小动作〕开始。”</td></tr>
+<tr><td>无命中</td><td>“没有检索到与「〔关键词〕」直接相关的原文。可以换一个更具体的词，或先看〔替代入口〕。”</td></tr>
+<tr><td>降级</td><td>“当前为本地存储模式：主流程仍可完成，联网后会重新同步。”</td></tr>
+<tr><td>上限</td><td>“候选最多 4 条。先移除一条，再加入。”</td></tr>
+<tr><td>危险确认</td><td>“这会〔影响范围〕，但不会〔不删的东西〕。确定继续？”</td></tr>
+<tr><td>未校准</td><td>“这是启发式判断，未用外部样本校准；请把它当作起点，不是结论。”</td></tr>
+<tr><td>放弃</td><td>“放弃会记入你的成长记录，不是惩罚。要继续吗？”</td></tr>
+<tr><td>归档完成</td><td>“已记录这一次。你可以继续本轮，或回看起点与现在的差异。”</td></tr>
+</tbody></table></div>
+<h3 id="9-4-数字与单位">9.4 数字与单位</h3>
+<ul>
+<li>百分比必须带口径（相似度 / 完成度 / 样本占比），不混用。</li>
+<li>金额、时间、距离带单位；近似值显式标“约 / 近似”。</li>
+<li>不展示虚假精度（如 87.36% 的成功率）；模型分数最多保留 1 位小数，并标 HEURISTIC。</li>
+<li>时间：绝对时间（快照时间）与相对时间（“30 天未归档”）都要说清基准。</li>
+</ul>
+<hr />
+<h2 id="10-可访问性与响应式">10. 可访问性与响应式</h2>
+<h3 id="10-1-可访问性">10.1 可访问性</h3>
+<ul>
+<li>对比度：正文对背景按 WCAG AA；玻璃上的文字先保证可读再谈透明。</li>
+<li>焦点：所有可交互元素有 <code>:focus-visible</code> 环；不删除 outline。</li>
+<li>键盘：Tab 顺序合理；<code>←/→</code> 切步；<code>Esc</code> 关闭覆盖层；视频 <code>空格 / M / F / C</code>。</li>
+<li>屏幕阅读器：图表有 <code>role="img"</code> + <code>aria-label</code>；动态结果用 <code>aria-live="polite"</code>；装饰层 <code>aria-hidden</code>。</li>
+<li>不只靠颜色：可行性、来源等级、状态都配文字或形状。</li>
+<li>动效：<code>prefers-reduced-motion</code> + 手动开关；关闭后功能完整。</li>
+<li>触摸：点击目标 ≥44×44；手势不拦截输入框、地图与弹层内部。</li>
+<li>缩放：200% 缩放下不横向溢出；360px 宽度可完成主流程。</li>
+</ul>
+<h3 id="10-2-响应式策略">10.2 响应式策略</h3>
+<div class="table-wrap"><table><thead><tr>
+<th>断点</th>
+<th>策略</th>
+</tr></thead><tbody>
+<tr><td>≥980px</td><td>主列 + 侧栏；sticky 判定 / 证据；地图与作战图全宽</td></tr>
+<tr><td>820–980px</td><td>侧栏下移或收窄；步骤条可横向滚动</td></tr>
+<tr><td>640–820px</td><td>单列；卡片全宽；表格转卡片或横向滚动</td></tr>
+<tr><td>520–640px</td><td>底部按钮全宽；抽屉变底部 sheet；次要操作收入“更多”</td></tr>
+<tr><td>≤420px</td><td>只保留结论、一个主动作与主内容开头；证据折叠</td></tr>
+</tbody></table></div>
+<p>原则：移动端先给结论与主动作，再给证据；侧栏后置；不隐藏关键来源入口。</p>
+<hr />
+<h2 id="11-设计到实现映射">11. 设计到实现映射</h2>
+<h3 id="11-1-页面与文件">11.1 页面与文件</h3>
+<div class="table-wrap"><table><thead><tr>
+<th>设计对象</th>
+<th>代码</th>
+</tr></thead><tbody>
+<tr><td>路由 / 懒加载</td><td><code>src/App.tsx</code></td></tr>
+<tr><td>主流程四步</td><td><code>src/pages/YutuApp.tsx</code> + <code>Step1/Step2/Step34/Step6.tsx</code></td></tr>
+<tr><td>全局外壳</td><td><code>src/components/Shell.tsx</code></td></tr>
+<tr><td>开篇</td><td><code>src/components/Overture.tsx</code> + <code>src/overture.css</code></td></tr>
+<tr><td>第 1 步</td><td><code>src/components/Step1.tsx</code>、<code>StructuredScale.tsx</code></td></tr>
+<tr><td>第 2 步</td><td><code>src/components/Step2.tsx</code>、<code>GisMap.tsx</code></td></tr>
+<tr><td>第 3 步</td><td><code>Step34.tsx</code>、<code>Step3.tsx</code>、<code>Step4.tsx</code>、<code>DirectionChecklist.tsx</code>、<code>CampaignMap.tsx</code>、<code>StepSummary.tsx</code></td></tr>
+<tr><td>第 4 步</td><td><code>Step6.tsx</code>、<code>LoopMap.tsx</code>、<code>FlowerBloom.tsx</code>、<code>GrowthRiver.tsx</code>、<code>PeerNebula.tsx</code>、<code>DiscussionThread.tsx</code>、<code>MediaGallery.tsx</code></td></tr>
+<tr><td>沙盘</td><td><code>src/pages/Sandbox.tsx</code>、<code>SandboxBoard.tsx</code>、<code>src/lib/sandbox.ts</code></td></tr>
+<tr><td>讲解片</td><td><code>src/pages/ManualVideo.tsx</code>、<code>src/video/*</code></td></tr>
+<tr><td>来源与口径</td><td><code>src/data/provenance.ts</code>、<code>DataSourceBadge.tsx</code>、<code>DataSourcesPanel.tsx</code></td></tr>
+<tr><td>状态与数据</td><td><code>src/store/YutuContext.tsx</code>、<code>src/lib/yutuApi.ts</code>、<code>src/lib/model.ts</code></td></tr>
+</tbody></table></div>
+<h3 id="11-2-令牌落点">11.2 令牌落点</h3>
+<div class="table-wrap"><table><thead><tr>
+<th>设计令牌</th>
+<th>文件</th>
+</tr></thead><tbody>
+<tr><td>主题色 / 卡片 / 按钮 / 表单</td><td><code>src/yutu.css</code></td></tr>
+<tr><td>板面层级 / 侧栏标</td><td><code>src/layout.css</code></td></tr>
+<tr><td>动效令牌 / 衬线标题</td><td><code>src/motion.css</code></td></tr>
+<tr><td>每步光学带</td><td><code>src/optical.css</code></td></tr>
+<tr><td>沙盘</td><td><code>src/sandbox.css</code></td></tr>
+<tr><td>开篇</td><td><code>src/overture.css</code></td></tr>
+<tr><td>流程 / 闭环图</td><td><code>src/flow.css</code>、<code>src/loopmap.css</code></td></tr>
+<tr><td>审计 / 数据面板</td><td><code>src/audit.css</code></td></tr>
+</tbody></table></div>
+<h3 id="11-3-设计-开发门禁">11.3 设计-开发门禁</h3>
+<p>1. 新页面先套 <code>Shell</code> 与 <code>ChartFrame</code>，不各自写标题、空态与脚注。<br />2. 新色值先加语义 token，不在组件里写死十六进制。<br />3. 新动效先加 <code>--motion-*</code> 令牌，并补 <code>prefers-reduced-motion</code> 降级。<br />4. 新图表先登记 <code>provenance.ts</code>，再决定画不画。<br />5. 任何“推荐 / 建议 / 成功率”文案在 Code Review 阶段直接拒绝。<br />6. 影响布局的改动必须过 360px / 760px / 980px 三档检查。</p>
+<hr />
+<h2 id="12-设计验收清单">12. 设计验收清单</h2>
+<h3 id="12-1-全局">12.1 全局</h3>
+<ul>
+<li class="task">□ <code>#/</code> 打开即业务首页，不是模板占位页。</li>
+<li class="task">□ 顶层导航能回答“我在哪一步 / 我在哪个区 / 这一页先看什么”。</li>
+<li class="task">□ 首屏最多 3 个可点击决策点。</li>
+<li class="task">□ 所有数字可两次点击内追溯到来源或缺口。</li>
+<li class="task">□ 文案审计 0 处“推荐 / 建议 / 最适合 / 成功率”。</li>
+<li class="task">□ 平台不可用时主流程仍可完成，提示明确。</li>
+<li class="task">□ <code>prefers-reduced-motion</code> 与「动效 关」都能完整使用。</li>
+<li class="task">□ 360px 宽度不横向溢出，主按钮可点。</li>
+</ul>
+<h3 id="12-2-逐页">12.2 逐页</h3>
+<ul>
+<li class="task">□ 第 1 步：方向必填、七维实时、矛盾提示不替用户圆。</li>
+<li class="task">□ 第 2 步：飞线图例写明“非人流 / 非成功率”；原文可点。</li>
+<li class="task">□ 第 3 步：三视图共享候选；候选上限 4；摘要标 HEURISTIC。</li>
+<li class="task">□ 第 4 步：六站完整；放弃不惩罚；归档默认“无变化”。</li>
+<li class="task">□ 沙盘：无随机；自定义路不推断七维；采纳不改处境。</li>
+<li class="task">□ 讲解片：旁白 / 字幕 / 配乐可切；导出含旁白与字幕。</li>
+</ul>
+<h3 id="12-3-内容与数据">12.3 内容与数据</h3>
+<ul>
+<li class="task">□ 空态诚实，不编造样本、热度、去向。</li>
+<li class="task">□ 近似值标 APPROX，规则标 CURATED，模型标 HEURISTIC。</li>
+<li class="task">□ 不展示虚假精度与成功率。</li>
+<li class="task">□ 负数相似度解释为“方向相对”。</li>
+</ul>
+<h3 id="12-4-可访问性">12.4 可访问性</h3>
+<ul>
+<li class="task">□ 焦点环可见；键盘可完成主流程。</li>
+<li class="task">□ 图表有文字替代与标签。</li>
+<li class="task">□ 颜色不是唯一信息通道。</li>
+<li class="task">□ 动态结果有 <code>aria-live</code>。</li>
+<li class="task">□ 200% 缩放可用。</li>
+</ul>
+<hr />
+<h2 id="13-关键设计决策-adr">13. 关键设计决策（ADR）</h2>
+<div class="table-wrap"><table><thead><tr>
+<th>编号</th>
+<th>决策</th>
+<th>理由</th>
+<th>代价 / 约束</th>
+</tr></thead><tbody>
+<tr><td>ADR-01</td><td>Voronoi 只做品牌隐喻，不画单元、不参与计算</td><td>面积与边界没有统计意义，容易被读成覆盖率或成功率</td><td>需要用 SET 四段与文字承担真正的解释</td></tr>
+<tr><td>ADR-02</td><td>不推荐、不排序、不预测成功率</td><td>产品立场：选择权归用户；避免“爹味规划”</td><td>用户可能觉得“不够直接”，用证据与代价弥补</td></tr>
+<tr><td>ADR-03</td><td>使用 HashRouter</td><td>静态托管（GitHub Pages / 平台页面）刷新不 404</td><td>URL 带 <code>#</code>；对分享无影响</td></tr>
+<tr><td>ADR-04</td><td>无登录，本机 <code>ownerKey</code> 隔离</td><td>降低使用门槛；隐私优先</td><td>跨设备需导入导出；公共池有滥用风险</td></tr>
+<tr><td>ADR-05</td><td>深色玻璃而非默认白底</td><td>与“水下 / 退潮 / 显影”的母题一致；夜景沉浸</td><td>必须严格控制对比度与 <code>backdrop-filter</code> 作用域</td></tr>
+<tr><td>ADR-06</td><td>证据默认折叠、结论先行</td><td>降低首屏认知负担；先给“看清”</td><td>需要清晰的展开入口，不能藏关键来源</td></tr>
+<tr><td>ADR-07</td><td>动效双层降级</td><td>低性能设备与晕动敏感用户可用</td><td>关闭后必须逐项验证功能完整</td></tr>
+<tr><td>ADR-08</td><td>沙盘固定规则、无随机</td><td>结果可复现、可解释、可核对</td><td>不能假装“预测”；只能回答“按这套规则的代价”</td></tr>
+<tr><td>ADR-09</td><td>没有数据就不画</td><td>诚实优先于“看起来完整”</td><td>空态需要更好的文案与替代入口</td></tr>
+<tr><td>ADR-10</td><td>导出 / 打印 / 离线是主路径的一部分</td><td>用户需要带走自己的记录；现场演示需兜底</td><td>需要维护 Markdown / 打印样式 / 本机存储</td></tr>
+</tbody></table></div>
+<hr />
+<h2 id="14-版本与变更记录">14. 版本与变更记录</h2>
+<div class="table-wrap"><table><thead><tr>
+<th>版本</th>
+<th>日期</th>
+<th>变更</th>
+</tr></thead><tbody>
+<tr><td>V1.0</td><td>2026-12-07</td><td>初版：整合设计命题、信息架构、逐页规格、设计系统、动效、数据可视化、文案、可访问性、设计到实现映射与验收清单；与当前代码（react-vite / HashRouter）及《产品说明计划书》V12.4 对齐</td></tr>
+</tbody></table></div>
+<blockquote>维护约定：当页面结构、设计令牌、动效、来源等级或验收口径变化时，同步更新本文件与 <code>docs/DESIGN-SYSTEM.md</code>、<code>docs/LAYOUT-ATLAS.md</code>、<code>docs/MOTION.md</code>；涉及模型与数据表时，以 <code>.project.md</code> 与《产品说明计划书》为准。</blockquote>
+<hr />
+<h2 id="附录-a-术语表">附录 A　术语表</h2>
+<div class="table-wrap"><table><thead><tr>
+<th>术语</th>
+<th>说明</th>
+</tr></thead><tbody>
+<tr><td>七维</td><td>年龄、经济、家庭、行业周期、认知惯性、体验历史、地域</td></tr>
+<tr><td>阶段</td><td>在校探索 / 初入职场 / 转向抉择 / 稳态深耕；启发式判定，不是标签</td></tr>
+<tr><td>归属域</td><td>七维相似度路由到的经验域；不是分类标签，不预测结果</td></tr>
+<tr><td>SET</td><td>Situation–Experiment–Transition：处境 → 试验 → 迁移</td></tr>
+<tr><td>作战图</td><td>方向在近 / 中 / 外三圈上的资源与代价视图</td></tr>
+<tr><td>二阶深挖</td><td>对选定方向做更细的检索并去重，保留原文</td></tr>
+<tr><td>闭环</td><td>领取 → 体验 → 完成 → 停靠三问 → 归档 → 回看</td></tr>
+<tr><td>校验池</td><td>复盘先只对自己可见，满 3 个不同用户标记有效才进入公共节点</td></tr>
+<tr><td>沙盘</td><td>6 格 × 1 季度 = 18 个月的确定性推演，不改真实处境</td></tr>
+<tr><td>HEURISTIC</td><td>启发式模型，未用外部样本校准</td></tr>
+<tr><td>REAL / SELF / CURATED / APPROX</td><td>五级来源中的四类；分别表示真实、自填、规则整理、近似</td></tr>
+</tbody></table></div>
+<h2 id="附录-b-文档与资产索引">附录 B　文档与资产索引</h2>
+<div class="table-wrap"><table><thead><tr>
+<th>文档 / 资产</th>
+<th>用途</th>
+</tr></thead><tbody>
+<tr><td><code>docs/域途-产品说明计划书.md</code></td><td>产品说明 + 迭代计划（模型、数据、工程、验收）</td></tr>
+<tr><td><code>docs/域途-使用说明书.md</code></td><td>面向使用者的逐步操作手册</td></tr>
+<tr><td><code>docs/PHILOSOPHY.md</code></td><td>产品圣经与界面禁令</td></tr>
+<tr><td><code>docs/DESIGN-SYSTEM.md</code></td><td>设计令牌与组件的历史版本</td></tr>
+<tr><td><code>docs/LAYOUT-ATLAS.md</code></td><td>全部版面结构逐屏清单</td></tr>
+<tr><td><code>docs/LAYOUT.md</code></td><td>版面层级审计与问题记录</td></tr>
+<tr><td><code>docs/MOTION.md</code></td><td>动效时长、曲线与降级清单</td></tr>
+<tr><td><code>docs/MODEL-SET.md</code></td><td>SET 模型与界面表达</td></tr>
+<tr><td><code>docs/DATA-SOURCES.md</code></td><td>数据来源与口径</td></tr>
+<tr><td><code>docs/ASSET-LICENSES.md</code></td><td>素材授权核查</td></tr>
+<tr><td><code>src/data/provenance.ts</code></td><td>来源登记表（界面与文档共用）</td></tr>
+<tr><td><code>.project.md</code></td><td>数据表、工作流 token 与前端调用约定</td></tr>
+</tbody></table></div></main>
+</div>
+<footer class="footer">本页由 <code>docs/域途-产品设计说明书.md</code> 自动生成 · 2026-12-07 · 域途</footer>
+</body>
+</html>
